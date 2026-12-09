@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" role="img" aria-labelledby="title desc">
   <title id="title">Public profile telemetry</title>
-  <desc id="desc">Public GitHub metadata refreshed at 2026-12-09T14:05:51.697Z. Top language share is measured by public repository count.</desc>
+  <desc id="desc">Public GitHub metadata refreshed at 2026-12-09T14:10:25.138Z. Top language share is measured by public repository count.</desc>
   <style>text{font-family:Consolas,"Courier New",monospace}.pulse{animation:p 2s ease-in-out infinite}@keyframes p{50%{opacity:.4}}</style>
   <rect width="900" height="220" rx="16" fill="#03050a" stroke="#164356"/>
   <text x="24" y="31" fill="#00f5d4" font-size="12" letter-spacing="2">PUBLIC PROFILE TELEMETRY // GITHUB API</text>
   <circle class="pulse" cx="858" cy="27" r="6" fill="#00f5d4"/><text x="838" y="31" fill="#a3bdc8" font-size="9" text-anchor="end">ONLINE</text>
   <path d="M24 49H876" stroke="#153040"/>
-  <text x="28" y="80" fill="#718b99" font-size="10">LATEST PUBLIC COMMIT</text><text x="28" y="104" fill="#eafcff" font-size="18">6303d1125249</text>
+  <text x="28" y="80" fill="#718b99" font-size="10">LATEST PUBLIC COMMIT</text><text x="28" y="104" fill="#eafcff" font-size="18">161eddf4f488</text>
   <text x="335" y="80" fill="#718b99" font-size="10">TOP LANGUAGE / REPO SHARE</text><text x="335" y="104" fill="#00bbf9" font-size="18">Dart · 11.8%</text>
   <text x="670" y="80" fill="#718b99" font-size="10">PUBLIC REPOSITORIES</text><text x="670" y="104" fill="#9b5de5" font-size="18">17</text>
   <text x="28" y="151" fill="#718b99" font-size="10">EPHEMERAL NODE PROCESS UPTIME</text><text x="28" y="175" fill="#00f5d4" font-size="15">0h 0m 1s · THIS RUN ONLY</text>
-  <text x="670" y="151" fill="#718b99" font-size="10">LAST REFRESH · UTC</text><text x="670" y="175" fill="#eafcff" font-size="12">2026-12-09T14:05:51.697Z</text>
+  <text x="670" y="151" fill="#718b99" font-size="10">LAST REFRESH · UTC</text><text x="670" y="175" fill="#eafcff" font-size="12">2026-12-09T14:10:25.138Z</text>
   <text x="28" y="204" fill="#617b89" font-size="8">LANGUAGE SHARE IS BY PUBLIC REPOSITORY COUNT · NO PRIVATE REPOSITORIES QUERIED</text>
 </svg>
