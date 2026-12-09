@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 310" role="img" aria-labelledby="title desc">
+  <title id="title">Encrypted three-hop network globe</title>
+  <desc id="desc">A rotating wireframe globe with animated geodesic routes and a three-hop encrypted onion-tunnel status panel.</desc>
+  <defs><radialGradient id="bg"><stop stop-color="#0a1220"/><stop offset="1" stop-color="#03050a"/></radialGradient><filter id="g"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <style>text{font-family:Consolas,"Courier New",monospace}.globe{transform-box:view-box;transform-origin:260px 158px;animation:turn 25s linear infinite}.route{stroke-dasharray:6 8;animation:flow 2s linear infinite}.hop{animation:blink 2s ease-in-out infinite}.hop:nth-child(2n){animation-delay:.7s}@keyframes turn{to{transform:rotateY(360deg)}}@keyframes flow{to{stroke-dashoffset:-28}}@keyframes blink{50%{opacity:.4}}</style>
+  <rect width="1000" height="310" rx="16" fill="url(#bg)" stroke="#123040"/><text x="25" y="29" fill="#00f5d4" font-size="12" letter-spacing="2">NETWORK GEODESICS // ENCRYPTED ROUTE SIMULATION</text>
+  <g class="globe" fill="none" stroke="#00bbf9" stroke-opacity=".72">
+    <circle cx="260" cy="158" r="104" stroke="#00f5d4" stroke-width="1.5"/><ellipse cx="260" cy="158" rx="46" ry="104"/><ellipse cx="260" cy="158" rx="82" ry="104"/><path d="M160 132h200M157 158h206M164 184h192M177 106h166M177 210h166"/>
+    <path class="route" d="M177 138Q258 46 341 150T204 221Q172 188 230 130T346 176" stroke="#ff2a6d" stroke-width="2" filter="url(#g)"/>
+    <circle cx="177" cy="138" r="4" fill="#ff2a6d"/><circle cx="341" cy="150" r="4" fill="#00f5d4"/><circle cx="204" cy="221" r="4" fill="#9b5de5"/>
+  </g>
+  <text x="260" y="283" text-anchor="middle" fill="#738c9b" font-size="9">GLOBAL ROUTE MAP · ILLUSTRATIVE</text>
+  <g transform="translate(510 64)"><rect width="430" height="190" rx="10" fill="#060d17" stroke="#153b4d"/><text x="22" y="29" fill="#00bbf9" font-size="11">ONION TUNNEL // 3 HOPS</text>
+    <g class="hop"><circle cx="70" cy="86" r="22" fill="#071923" stroke="#00f5d4"/><text x="70" y="90" fill="#eafcff" text-anchor="middle" font-size="9">HOP 01</text></g>
+    <g class="hop"><circle cx="215" cy="86" r="22" fill="#101426" stroke="#9b5de5"/><text x="215" y="90" fill="#eafcff" text-anchor="middle" font-size="9">HOP 02</text></g>
+    <g class="hop"><circle cx="360" cy="86" r="22" fill="#1a101a" stroke="#ff2a6d"/><text x="360" y="90" fill="#eafcff" text-anchor="middle" font-size="9">HOP 03</text></g>
+    <path class="route" d="M93 86h97m-97 0h242" stroke="#00bbf9" fill="none"/>
+    <text x="22" y="145" fill="#00f5d4" font-size="10">AES-256 LAYER: WRAPPED</text><text x="22" y="169" fill="#9b5de5" font-size="10">HANDSHAKE: SIMULATED · NO TRAFFIC ROUTED</text></g>
+</svg>

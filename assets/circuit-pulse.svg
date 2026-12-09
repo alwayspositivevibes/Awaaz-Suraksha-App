@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" role="img" aria-labelledby="title desc">
+  <title id="title">CMOS logic signal path and bus analyzer</title>
+  <desc id="desc">Animated packets travel across 45-degree PCB traces through four logic gates into a square-wave analyzer.</desc>
+  <defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#03050a"/><stop offset="1" stop-color="#07151b"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <style>
+    *{transform-box:view-box;transform-origin:0px 0px}text{font-family:Consolas,"Courier New",monospace}.trace{fill:none;stroke:#176e78;stroke-width:2}.signal{fill:none;stroke:#00f5d4;stroke-width:2;stroke-dasharray:7 17;animation:flow 1.3s linear infinite;filter:url(#glow)}.gate{fill:#091c24;stroke:#00bbf9;stroke-width:1.5}.gate:nth-of-type(2n){stroke:#9b5de5}.pulse{animation:glow 2s ease-in-out infinite}@keyframes flow{to{stroke-dashoffset:-48}}@keyframes glow{50%{opacity:.55}}
+  </style>
+  <rect width="1000" height="300" rx="16" fill="url(#bg)" stroke="#123040"/>
+  <text x="26" y="30" fill="#00f5d4" font-size="12" letter-spacing="2">SILICON SIGNAL ROUTING // CMOS LOGIC LAB</text>
+  <g class="trace">
+    <path d="M32 75h55l20 20h60l20 20h55l20-20h35M32 150h82l20-20h55l20 20h65M32 225h55l20-20h55l20 20h55l20-20h35"/>
+    <path d="M300 75h30l20 20h40l20-20h44M300 150h46l20-20h44l20 20h24M300 225h30l20-20h40l20 20h44"/>
+    <path d="M454 75h38l20 20h48l20-20h38M454 150h45l20-20h42l20 20h37M454 225h38l20-20h48l20 20h38"/>
+    <path d="M620 75h38l20 20h48l20-20h30M620 150h50l20-20h40l20 20h26M620 225h38l20-20h48l20 20h30"/>
+  </g><g class="signal"><path d="M32 75h55l20 20h60l20 20h55l20-20h35M32 150h82l20-20h55l20 20h65M32 225h55l20-20h55l20 20h55l20-20h35M300 75h30l20 20h40l20-20h44M300 150h46l20-20h44l20 20h24M300 225h30l20-20h40l20 20h44M454 75h38l20 20h48l20-20h38M454 150h45l20-20h42l20 20h37M454 225h38l20-20h48l20 20h38M620 75h38l20 20h48l20-20h30M620 150h50l20-20h40l20 20h26M620 225h38l20-20h48l20 20h30"/></g>
+  <g><rect class="gate" x="228" y="85" width="74" height="50" rx="6"/><text x="265" y="107" fill="#eafcff" text-anchor="middle" font-size="11">AND</text><text x="265" y="123" fill="#00f5d4" text-anchor="middle" font-size="9">74HC08</text>
+    <rect class="gate" x="382" y="85" width="74" height="50" rx="6"/><text x="419" y="107" fill="#eafcff" text-anchor="middle" font-size="11">XOR</text><text x="419" y="123" fill="#00f5d4" text-anchor="middle" font-size="9">74HC86</text>
+    <rect class="gate" x="548" y="85" width="74" height="50" rx="6"/><text x="585" y="107" fill="#eafcff" text-anchor="middle" font-size="11">NAND</text><text x="585" y="123" fill="#00f5d4" text-anchor="middle" font-size="9">74HC00</text>
+    <rect class="gate" x="704" y="85" width="74" height="50" rx="6"/><text x="741" y="107" fill="#eafcff" text-anchor="middle" font-size="11">NOT</text><text x="741" y="123" fill="#00f5d4" text-anchor="middle" font-size="9">74HC04</text></g>
+  <g transform="translate(828 58)"><rect width="145" height="174" rx="8" fill="#061018" stroke="#00bbf9"/><text x="12" y="22" fill="#00bbf9" font-size="9">BUS ANALYZER</text><path d="M14 54h24v-14h26v28h24v-14h20v-14h23" fill="none" stroke="#00f5d4" stroke-width="2" class="pulse"/><path d="M14 103h23v-13h26v26h25v-13h20v-13h23" fill="none" stroke="#9b5de5" stroke-width="2" class="pulse"/><text x="14" y="151" fill="#688391" font-size="9">CLK 01 // 3.3V</text></g>
+  <text x="28" y="274" fill="#66808d" font-size="9">45° COPPER ROUTING · SIGNAL FLOW SIMULATION</text>
+</svg>

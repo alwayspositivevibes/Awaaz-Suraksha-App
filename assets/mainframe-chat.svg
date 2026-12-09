@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" role="img" aria-labelledby="title desc">
+  <title id="title">AEGIS mainframe terminal demonstration</title>
+  <desc id="desc">A non-live terminal illustration with a sample visitor query and an animated sample AEGIS response stream.</desc>
+  <style>*{transform-box:view-box;transform-origin:0px 0px}text{font-family:Consolas,"Courier New",monospace}.cursor{animation:blink 1s steps(2,end) infinite}.stream{stroke-dasharray:180;stroke-dashoffset:180;animation:type 5s steps(40,end) 1s forwards}.response{opacity:0;animation:appear .2s steps(1,end) forwards}.line1{animation-delay:1.5s}.line2{animation-delay:2.5s}.line3{animation-delay:3.5s}@keyframes blink{50%{opacity:0}}@keyframes type{to{stroke-dashoffset:0}}@keyframes appear{to{opacity:1}}</style>
+  <rect width="1000" height="320" rx="16" fill="#03050a" stroke="#164356"/><path d="M0 46H1000" stroke="#164356"/><circle cx="25" cy="23" r="5" fill="#ff2a6d"/><circle cx="44" cy="23" r="5" fill="#ffc857"/><circle cx="63" cy="23" r="5" fill="#00f5d4"/><text x="86" y="27" fill="#8ca6b5" font-size="10">AEGIS_MAINFRAME_AI // TERMINAL MOCKUP</text>
+  <text x="28" y="78" fill="#9b5de5" font-size="11">SESSION MODE: STATIC DEMONSTRATION · NO CHAT SERVICE CONNECTED</text>
+  <text x="28" y="125" fill="#00f5d4" font-size="13">&gt; visitor@profile:~$ query "How do software and RF systems meet?"</text>
+  <text x="28" y="169" fill="#00bbf9" font-size="13">[AEGIS_MAINFRAME_AI] Response stream:</text>
+  <path class="stream" d="M29 193h565" stroke="#00f5d4" stroke-width="1"/><text class="response line1" x="29" y="219" fill="#d2e7ed" font-size="12">They meet at the edge: firmware shapes the silicon,</text><text class="response line2" x="29" y="242" fill="#d2e7ed" font-size="12">software interprets the signal, and careful tests</text><text class="response line3" x="29" y="265" fill="#d2e7ed" font-size="12">turn both into dependable systems.</text><rect class="cursor" x="320" y="253" width="8" height="14" fill="#00f5d4"/>
+  <text x="28" y="296" fill="#69818d" font-size="9">SAMPLE TEXT ONLY · ISSUE LINKS OPEN DISCUSSION, NOT AN AUTOMATED CHATBOT</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 80" role="img" aria-labelledby="title desc">
+  <title id="title">Bidirectional data bus divider</title>
+  <desc id="desc">A cyan and purple data bus flows in both directions around a rotating center diamond.</desc>
+  <style>text{font-family:Consolas,"Courier New",monospace}.bus{stroke-dasharray:8 11;animation:flow 1.4s linear infinite}.diamond{transform-box:view-box;transform-origin:600px 40px;animation:spin 7s linear infinite}@keyframes flow{to{stroke-dashoffset:-38}}@keyframes spin{to{transform:rotate(360deg)}}</style>
+  <path d="M25 40h535m80 0h535" stroke="#00bbf9" stroke-opacity=".35" stroke-width="1.5"/><path class="bus" d="M25 34h535m80 12h535" stroke="#00f5d4" stroke-width="2"/><path class="bus" d="M25 46h535m80-12h535" stroke="#9b5de5" stroke-width="1.4"/>
+  <path class="diamond" d="M600 17l23 23-23 23-23-23z" fill="#07121b" stroke="#00f5d4" stroke-width="2"/><circle cx="600" cy="40" r="5" fill="#ff2a6d"/>
+  <text x="36" y="24" fill="#00f5d4" font-size="8">TX →</text><text x="1164" y="24" fill="#9b5de5" font-size="8" text-anchor="end">← RX</text>
+</svg>

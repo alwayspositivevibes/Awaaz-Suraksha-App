@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" role="img" aria-labelledby="title desc">
+  <title id="title">Pixel firewall interceptor arcade simulation</title>
+  <desc id="desc">A pixel-art firewall ship strafes and fires at hostile intrusion packets in a playful simulated arcade.</desc>
+  <style>text{font-family:Consolas,"Courier New",monospace}.ship{transform-box:view-box;transform-origin:365px 201px;animation:strafe 4s ease-in-out infinite alternate}.foe,.shot{transform-box:view-box;transform-origin:0px 0px}.foe{animation:fall 3s linear infinite}.foe:nth-of-type(2n){animation-delay:-1.5s}.shot{animation:shoot 1.2s linear infinite}@keyframes strafe{to{transform:translateX(110px)}}@keyframes fall{to{transform:translateY(160px);opacity:.2}}@keyframes shoot{to{transform:translateY(-160px);opacity:0}}</style>
+  <rect width="900" height="280" rx="16" fill="#03050a" stroke="#123040"/><path d="M25 42H875M25 248H875" stroke="#00bbf9" stroke-opacity=".22" stroke-dasharray="2 8"/>
+  <text x="25" y="28" fill="#00f5d4" font-size="12" letter-spacing="2">PIXEL FIREWALL // INTRUSION INTERCEPTOR</text>
+  <g fill="#ff2a6d" class="foe"><path d="M172 70h10v10h10v10h-10v10h-10V90h-10V80h10z"/><path d="M585 47h10v10h10v10h-10v10h-10V67h-10V57h10z"/></g>
+  <g class="foe" fill="#ff2a6d"><rect x="738" y="86" width="12" height="12"/><rect x="750" y="98" width="12" height="12"/><rect x="726" y="98" width="12" height="12"/><rect x="738" y="110" width="12" height="12"/></g>
+  <g class="shot" fill="#00f5d4"><rect x="344" y="108" width="5" height="14"/><rect x="356" y="143" width="5" height="14"/><rect x="366" y="98" width="5" height="14"/></g>
+  <g class="ship" transform="translate(335 181)" fill="#00f5d4" filter="url(#glow)"><path d="M20 0h20v10h10v10h10v10H40v10H20V30H10V20H0V10h20z"/><rect x="24" y="-10" width="12" height="10" fill="#00bbf9"/><path d="M0 20h10v10H0zm50 0h10v10H50z" fill="#9b5de5"/></g>
+  <g transform="translate(40 220)" fill="#00bbf9"><rect width="12" height="12"/><rect x="18" width="12" height="12"/><rect x="36" width="12" height="12"/><rect x="54" width="12" height="12"/><rect x="72" width="12" height="12"/></g>
+  <text x="120" y="231" fill="#8ca7b5" font-size="9">FIREWALL INTEGRITY</text><text x="860" y="231" fill="#00f5d4" text-anchor="end" font-size="9">SIMULATION MODE // 01</text>
+  <defs><filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+</svg>

@@ -1,0 +1,197 @@
+name: Mainframe public telemetry
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - assets/live-telemetry.svg
+      - assets/security-shield.svg
+      - assets/pacman-contribution-graph.svg
+      - assets/pacman-contribution-graph-dark.svg
+      - assets/profile-3d-contrib/**
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mainframe-public-profile-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  public-profile:
+    name: Generate public profile visuals
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out profile
+        uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@c51defed3c66206641406608e98ae1bd1e8d327f
+        with:
+          node-version: "20"
+
+      - name: Generate public telemetry and generic security status
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { writeFile } from "node:fs/promises";
+
+          const owner = "alwayspositivevibes";
+          const token = process.env.GH_TOKEN;
+          if (!token) throw new Error("GITHUB_TOKEN is required for public GitHub API requests.");
+
+          const headers = {
+            Accept: "application/vnd.github+json",
+            Authorization: `Bearer ${token}`,
+            "X-GitHub-Api-Version": "2022-11-28",
+            "User-Agent": "mainframe-public-profile"
+          };
+
+          async function getJson(url) {
+            const response = await fetch(url, { headers });
+            if (!response.ok) {
+              throw new Error(`GitHub API request failed (${response.status}): ${url}`);
+            }
+            return response.json();
+          }
+
+          function escapeXml(value) {
+            return String(value).replace(/[&<>"']/g, (character) => ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&apos;"
+            })[character]);
+          }
+
+          const profile = await getJson(`https://api.github.com/users/${owner}`);
+          const repositories = [];
+          for (let page = 1; page <= 20; page += 1) {
+            const batch = await getJson(
+              `https://api.github.com/users/${owner}/repos?visibility=public&sort=updated&per_page=100&page=${page}`
+            );
+            repositories.push(...batch);
+            if (batch.length < 100) break;
+            if (page === 20) throw new Error("Public repository listing exceeded the configured 2,000-repository limit.");
+          }
+          if (repositories.length !== profile.public_repos) {
+            throw new Error(`Public repository listing mismatch: GitHub reported ${profile.public_repos}, fetched ${repositories.length}.`);
+          }
+
+          const languageCounts = new Map();
+          for (const repository of repositories) {
+            if (repository.language) {
+              languageCounts.set(repository.language, (languageCounts.get(repository.language) ?? 0) + 1);
+            }
+          }
+          const topLanguage = [...languageCounts.entries()].sort((left, right) => right[1] - left[1])[0];
+          const language = topLanguage ? topLanguage[0] : "N/A";
+          const dominance = topLanguage && profile.public_repos
+            ? `${((topLanguage[1] / profile.public_repos) * 100).toFixed(1)}%`
+            : "N/A";
+
+          const commitSearch = await getJson(
+            `https://api.github.com/search/commits?q=author:${encodeURIComponent(owner)}&sort=committer-date&order=desc&per_page=1`
+          );
+          const latestCommit = commitSearch.items?.[0]?.sha?.slice(0, 12) ?? "N/A";
+
+          const processSeconds = Math.floor(process.uptime());
+          const processUptime = `${Math.floor(processSeconds / 3600)}h ${Math.floor((processSeconds % 3600) / 60)}m ${processSeconds % 60}s`;
+          const generatedAt = new Date().toISOString();
+          const telemetry = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" role="img" aria-labelledby="title desc">
+            <title id="title">Public profile telemetry</title>
+            <desc id="desc">Public GitHub metadata refreshed at ${escapeXml(generatedAt)}. Top language share is measured by public repository count.</desc>
+            <style>text{font-family:Consolas,"Courier New",monospace}.pulse{animation:p 2s ease-in-out infinite}@keyframes p{50%{opacity:.4}}</style>
+            <rect width="900" height="220" rx="16" fill="#03050a" stroke="#164356"/>
+            <text x="24" y="31" fill="#00f5d4" font-size="12" letter-spacing="2">PUBLIC PROFILE TELEMETRY // GITHUB API</text>
+            <circle class="pulse" cx="858" cy="27" r="6" fill="#00f5d4"/><text x="838" y="31" fill="#a3bdc8" font-size="9" text-anchor="end">ONLINE</text>
+            <path d="M24 49H876" stroke="#153040"/>
+            <text x="28" y="80" fill="#718b99" font-size="10">LATEST PUBLIC COMMIT</text><text x="28" y="104" fill="#eafcff" font-size="18">${escapeXml(latestCommit)}</text>
+            <text x="335" y="80" fill="#718b99" font-size="10">TOP LANGUAGE / REPO SHARE</text><text x="335" y="104" fill="#00bbf9" font-size="18">${escapeXml(language)} · ${escapeXml(dominance)}</text>
+            <text x="670" y="80" fill="#718b99" font-size="10">PUBLIC REPOSITORIES</text><text x="670" y="104" fill="#9b5de5" font-size="18">${escapeXml(profile.public_repos)}</text>
+            <text x="28" y="151" fill="#718b99" font-size="10">EPHEMERAL NODE PROCESS UPTIME</text><text x="28" y="175" fill="#00f5d4" font-size="15">${escapeXml(processUptime)} · THIS RUN ONLY</text>
+            <text x="670" y="151" fill="#718b99" font-size="10">LAST REFRESH · UTC</text><text x="670" y="175" fill="#eafcff" font-size="12">${escapeXml(generatedAt)}</text>
+            <text x="28" y="204" fill="#617b89" font-size="8">LANGUAGE SHARE IS BY PUBLIC REPOSITORY COUNT · NO PRIVATE REPOSITORIES QUERIED</text>
+          </svg>`;
+          await writeFile("assets/live-telemetry.svg", telemetry.trim() + "\n", "utf8");
+
+          const shield = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 190" role="img" aria-labelledby="title desc">
+            <title id="title">Security status — no scan performed</title>
+            <desc id="desc">Generic security reminder. This workflow does not scan repositories, dependencies, or secrets.</desc>
+            <rect width="900" height="190" rx="16" fill="#03050a" stroke="#4b2940"/>
+            <path d="M72 42l35 13v28c0 25-16 42-35 52-19-10-35-27-35-52V55z" fill="#101321" stroke="#ff2a6d" stroke-width="2"/>
+            <path d="M58 84l10 10 20-23" fill="none" stroke="#00f5d4" stroke-width="4"/>
+            <text x="138" y="57" fill="#ff8bab" font-family="Consolas,'Courier New',monospace" font-size="12" letter-spacing="2">SECURITY SHIELD // STATIC NOTICE</text>
+            <text x="138" y="92" fill="#eafcff" font-family="Consolas,'Courier New',monospace" font-size="20">NO SECURITY SCAN WAS RUN</text>
+            <text x="138" y="121" fill="#a5bac4" font-family="Consolas,'Courier New',monospace" font-size="12">No repositories, secrets, dependencies or alerts are inspected by this workflow.</text>
+            <text x="138" y="151" fill="#00f5d4" font-family="Consolas,'Courier New',monospace" font-size="10">PUBLIC PROFILE METADATA ONLY · NO FINDINGS IMPLIED</text>
+          </svg>`;
+          await writeFile("assets/security-shield.svg", shield.trim() + "\n", "utf8");
+          console.log(`Updated public telemetry for ${owner}: ${profile.public_repos} public repositories.`);
+          NODE
+
+      - name: Generate Pac-Man contribution graph
+        uses: abozanona/pacman-contribution-graph@70945878b1118303b37b88060fc7145e1a57d7b1
+        with:
+          github_user_name: alwayspositivevibes
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          games: pacman
+
+      - name: Generate 3D contribution skyline
+        uses: yoshi389111/github-profile-3d-contrib@e235d118909be71eb7edb05482a3de4e76156df3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: alwayspositivevibes
+
+      - name: Collect generated SVGs
+        run: |
+          node --input-type=module <<'NODE'
+          import { copyFile, mkdir, readdir } from "node:fs/promises";
+
+          await mkdir("assets/profile-3d-contrib", { recursive: true });
+          await copyFile("dist/pacman-contribution-graph.svg", "assets/pacman-contribution-graph.svg");
+          await copyFile("dist/pacman-contribution-graph-dark.svg", "assets/pacman-contribution-graph-dark.svg");
+
+          const sourceDirectory = "profile-3d-contrib";
+          const files = await readdir(sourceDirectory, { withFileTypes: true });
+          const svgFiles = files.filter((entry) => entry.isFile() && entry.name.endsWith(".svg"));
+          if (!svgFiles.some((entry) => entry.name === "profile-night-rainbow.svg")) {
+            throw new Error("The pinned 3D contribution action did not produce profile-night-rainbow.svg.");
+          }
+          await Promise.all(svgFiles.map((entry) =>
+            copyFile(`${sourceDirectory}/${entry.name}`, `assets/profile-3d-contrib/${entry.name}`)
+          ));
+          console.log(`Collected Pac-Man graphs and ${svgFiles.length} 3D contribution SVGs.`);
+          NODE
+
+      - name: Validate generated SVG XML
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from xml.etree import ElementTree
+
+          files = sorted(Path("assets").rglob("*.svg"))
+          if not files:
+              raise SystemExit("No SVG files were generated.")
+          for file in files:
+              ElementTree.parse(file)
+          print(f"Validated {len(files)} SVG files.")
+          PY
+
+      - name: Commit generated visuals
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/live-telemetry.svg assets/security-shield.svg assets/pacman-contribution-graph.svg assets/pacman-contribution-graph-dark.svg assets/profile-3d-contrib/*.svg
+          if git diff --cached --quiet; then
+            echo "Generated visuals are unchanged."
+          else
+            git commit -m "chore: refresh public profile visuals"
+            git push
+          fi

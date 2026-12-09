@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">Kishan Gopa — software, AI, security, electronics and RF systems</title>
+  <desc id="desc">Animated mainframe HUD with matrix rain, dual radar rings and an RF waveform.</desc>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#03050a"/><stop offset="1" stop-color="#07111b"/></linearGradient>
+    <linearGradient id="wave"><stop stop-color="#00f5d4"/><stop offset=".55" stop-color="#00bbf9"/><stop offset="1" stop-color="#9b5de5"/></linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#00bbf9" stroke-opacity=".11"/></pattern>
+    <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <style>
+    text{font-family:Consolas,"Courier New",monospace}.rain{fill:#00f5d4;font-size:13px;opacity:.34;transform-box:view-box;transform-origin:0px 0px;animation:fall 8s linear infinite}.rain:nth-of-type(2n){animation-duration:11s;animation-delay:-5s}.ring{fill:none;stroke:#00bbf9;stroke-width:1.4;transform-box:view-box;transform-origin:1040px 205px;animation:spin 18s linear infinite}.ring.inner{stroke:#9b5de5;stroke-dasharray:3 8;animation-direction:reverse;animation-duration:9s}.scan{transform-box:view-box;transform-origin:1040px 205px;animation:spin 5s linear infinite}.wave{stroke-dasharray:13 9;animation:dash 3s linear infinite}.glitch{transform-box:view-box;transform-origin:60px 194px;animation:glitch 4s steps(2,end) infinite}@keyframes fall{to{transform:translateY(200px)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes dash{to{stroke-dashoffset:-88}}@keyframes glitch{0%,91%,100%{transform:translate(0)}92%{transform:translate(3px,-1px)}94%{transform:translate(-2px,1px)}}
+  </style>
+  <rect width="1200" height="420" rx="18" fill="url(#bg)"/><rect width="1200" height="420" rx="18" fill="url(#grid)"/>
+  <g aria-hidden="true">
+    <text class="rain" x="48" y="12">01010110<tspan x="48" dy="18">10100101</tspan><tspan x="48" dy="18">01101100</tspan></text>
+    <text class="rain" x="112" y="42">11001001<tspan x="112" dy="18">01010111</tspan><tspan x="112" dy="18">10111000</tspan></text>
+    <text class="rain" x="190" y="4">00110101<tspan x="190" dy="18">11101001</tspan><tspan x="190" dy="18">00011110</tspan></text>
+    <text class="rain" x="786" y="24">10101100<tspan x="786" dy="18">00111010</tspan><tspan x="786" dy="18">11000011</tspan></text>
+    <text class="rain" x="850" y="8">01011001<tspan x="850" dy="18">10100110</tspan><tspan x="850" dy="18">01111000</tspan></text>
+  </g>
+  <path d="M28 66V28H160M1040 28h132v38M28 350v42h132m880 0h132v-42" fill="none" stroke="#00f5d4" stroke-opacity=".65"/>
+  <text x="58" y="112" fill="#00f5d4" font-size="12" letter-spacing="3">CLASSIFIED PROFILE // PUBLIC INTERFACE</text>
+  <g class="glitch" filter="url(#glow)" font-size="60" font-weight="700" letter-spacing="4">
+    <text x="57" y="194" fill="#ff2a6d" opacity=".55">KISHAN GOPA</text><text x="63" y="194" fill="#00bbf9" opacity=".55">KISHAN GOPA</text><text x="60" y="194" fill="#eafcff">KISHAN GOPA</text>
+  </g>
+  <text x="60" y="230" fill="#00f5d4" font-size="14" letter-spacing="1.6">SOFTWARE &amp; AI SYSTEMS // ELECTRONICS &amp; EMBEDDED SILICON</text>
+  <text x="60" y="270" fill="#a2b9c9" font-size="12">BUILDING ACROSS CODE, CIRCUITS, SIGNALS &amp; SYSTEMS</text>
+  <g transform="translate(1040 205)">
+    <circle r="82" class="ring"/><circle r="58" class="ring inner"/><circle r="34" fill="none" stroke="#00f5d4" stroke-opacity=".45"/>
+    <path class="scan" d="M0 0L0-78A78 78 0 0 1 43-65Z" fill="#00f5d4" fill-opacity=".12"/>
+    <circle r="4" fill="#00f5d4" filter="url(#glow)"/><path d="M-82 0h164M0-82v164" stroke="#00bbf9" stroke-opacity=".23"/>
+    <text x="-31" y="5" fill="#eafcff" font-size="10">RF / IQ</text>
+  </g>
+  <text x="60" y="330" fill="#9b5de5" font-size="10" letter-spacing="2">RF OSCILLOSCOPE // LIVE SIGNAL SIMULATION</text>
+  <path class="wave" d="M60 360h35l8-21 10 42 13-57 14 74 13-38 10 0 12-24 13 48 10-24h42l9-13 12 27 12-41 13 58 11-31 13 0 11-18 12 36 10-18h40l10-17 11 35 13-53 11 71 12-36h45" fill="none" stroke="url(#wave)" stroke-width="2.4" filter="url(#glow)"/>
+  <text x="1120" y="366" fill="#00f5d4" font-size="10" text-anchor="end">~ 2.4 GHz</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 300" role="img" aria-labelledby="title desc">
+  <title id="title">Four-phase defensive systems simulation</title>
+  <desc id="desc">Software and electronics daemons detect a simulated intrusion, contain it, resolve it, then send a post-resolution notification.</desc>
+  <defs><linearGradient id="b" x2="0" y2="1"><stop stop-color="#03050a"/><stop offset="1" stop-color="#07131c"/></linearGradient><filter id="g"><feGaussianBlur stdDeviation="3" result="x"/><feMerge><feMergeNode in="x"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <style>
+    text{font-family:Consolas,"Courier New",monospace}.phase{opacity:.2;animation:cycle 12s steps(1,end) infinite}.p2{animation-delay:3s}.p3{animation-delay:6s}.p4{animation-delay:9s}.daemon{animation:pulse 1.8s ease-in-out infinite}.attack,.counter{transform-box:view-box;transform-origin:550px 105px}.attack{animation:hit 12s ease-in-out infinite}.counter{animation:counter 12s ease-in-out infinite}.packet{animation:notify 12s linear infinite;stroke-dasharray:5 10}@keyframes cycle{0%,24%{opacity:1}25%,100%{opacity:.16}}@keyframes pulse{50%{opacity:.35}}@keyframes hit{0%,22%,100%{opacity:.08;transform:translateX(0)}24%,34%{opacity:1;transform:translateX(-22px)}39%,100%{opacity:0;transform:translateX(-22px)}}@keyframes counter{0%,48%,100%{opacity:.08;transform:translateX(0)}51%,64%{opacity:1;transform:translateX(24px)}69%,100%{opacity:.2;transform:translateX(24px)}}@keyframes notify{0%,73%{opacity:0;stroke-dashoffset:40}78%,98%{opacity:1;stroke-dashoffset:0}100%{opacity:.2}}
+  </style>
+  <rect width="1100" height="300" rx="16" fill="url(#b)" stroke="#123040"/>
+  <text x="28" y="34" fill="#00f5d4" font-size="13" letter-spacing="2">AEGIS // RESILIENCE CYCLE — SIMULATED EVENT</text>
+  <g fill="#00f5d4" font-size="11"><text x="38" y="83">SOFTWARE</text><text x="38" y="121">ELECTRONICS</text></g>
+  <g class="daemon" fill="none" stroke="#00f5d4" stroke-width="2"><circle cx="150" cy="79" r="13"/><path d="M144 79l4 4 9-10M150 107v18m-10-9h20"/></g>
+  <g class="daemon" fill="#00bbf9"><circle cx="196" cy="76" r="4"/><circle cx="212" cy="76" r="4"/><circle cx="228" cy="76" r="4"/><circle cx="196" cy="115" r="4"/><circle cx="212" cy="115" r="4"/><circle cx="228" cy="115" r="4"/></g>
+  <path d="M248 98H420M678 98H965" stroke="#00bbf9" stroke-opacity=".45" stroke-dasharray="4 7"/>
+  <g transform="translate(550 105)">
+    <circle r="58" fill="#071521" stroke="#00f5d4" stroke-width="2" filter="url(#g)"/><circle r="45" fill="none" stroke="#00bbf9" stroke-dasharray="3 5"/>
+    <text x="0" y="-2" fill="#eafcff" text-anchor="middle" font-size="13">AEGIS</text><text x="0" y="15" fill="#00f5d4" text-anchor="middle" font-size="10">_CORE</text>
+  </g>
+  <g class="attack" fill="#ff2a6d" stroke="#ff2a6d"><path d="M352 87l22 11-22 11 7-11z"/><text x="320" y="137" stroke="none" font-size="10">ROGUE PACKET</text></g>
+  <g class="counter" fill="#00f5d4" stroke="#00f5d4"><path d="M749 87l-22 11 22 11-7-11z"/><text x="716" y="137" stroke="none" font-size="10">1-HIT RESPONSE</text></g>
+  <g class="phase"><text x="283" y="193" fill="#00f5d4" font-size="12">01 / DAEMONS ONLINE 24·7</text></g>
+  <g class="phase p2"><text x="444" y="193" fill="#ff2a6d" font-size="12">02 / BREACH INTERCEPTED</text></g>
+  <g class="phase p3"><text x="603" y="193" fill="#00bbf9" font-size="12">03 / BREACH RESOLVED</text></g>
+  <g class="phase p4"><text x="759" y="193" fill="#9b5de5" font-size="12">04 / POST-FIX ALERT</text></g>
+  <path class="packet" d="M744 224H970" fill="none" stroke="#9b5de5" stroke-width="2"/>
+  <rect x="972" y="207" width="104" height="36" rx="5" fill="#111124" stroke="#9b5de5"/><text x="1024" y="222" fill="#eafcff" font-size="9" text-anchor="middle">@alwayspositivevibes</text><text x="1024" y="235" fill="#9b5de5" font-size="8" text-anchor="middle">ALERT · FIX COMPLETE</text>
+  <text x="28" y="270" fill="#688391" font-size="9">ILLUSTRATIVE MOTION ONLY — NO LIVE SECURITY MONITORING OR GUARANTEED SERVICE</text>
+</svg>
